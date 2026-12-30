@@ -1,0 +1,25 @@
+# Game archives & extracted assets (never commit copyrighted content)
+*.pfs
+*.pfs.*
+*.dat
+*.ogg
+*.otf
+*.ttf
+raw/
+stage*/
+build_overlay/
+out*/
+ui_for_nb3/
+nb3_ui2_prep/
+
+# Models & caches
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+.venv/
+venv/
