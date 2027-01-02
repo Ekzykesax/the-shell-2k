@@ -18,6 +18,13 @@
 ### 立绘与背景 100% 2K 裁切
 ![立绘与背景对比](docs/images/scene_face.png)
 
+### 常规背景 2K 对比（`4x-UltraSharp`）
+![樱花校门背景对比](docs/images/bg_sakura_gate.png)
+![教室背景对比](docs/images/bg_classroom.png)
+
+### 大地图与有字背景重绘（Nano Banana 3 · 2K，对齐偏移 `0px`）
+![大地图与有字背景对比](docs/images/bg_map_nb3.png)
+
 ### 事件 CG（`4x_foolhardy_Remacri`）
 ![CG e003 对比](docs/images/cg_e003.png)
 
@@ -53,6 +60,7 @@ flowchart BT
 | 资产类型 | 处理方案 | 理由 |
 | --- | --- | --- |
 | `image\bg` / 纯场景 `bg2` | `4x-UltraSharp`（4× → 2×） | 建筑与室内线条最锐利 |
+| 16 张高优先有字背景 + `map_base.png` 大地图 | Nano Banana 3（2K，保留透明通道与顶栏/侧栏） | 汉字/日文招牌、车站牌、书页与 28 处地图地名清晰无粘连（`bg71b.png` 待补） |
 | `image\ev` / 大图 `cg` | `4x_foolhardy_Remacri`（4× → 2×） | 保留水彩与纸纹肌理 |
 | `image\fg` / `image\fa`（透明立绘） | RGB 外扩 + Alpha 分离 `RealESRGAN_x4plus_anime_6B` | 零黑边/白边，线稿干净，速度快 |
 | 18 张全屏 UI + `mw` 图标 + 6 个确认弹窗 | Nano Banana 3（2K）+ 纯黑底无损 Alpha 还原 | 细小空心汉字零粘连，对齐 `0px` |
@@ -63,18 +71,24 @@ flowchart BT
 
 ## 成品补丁安装 / 卸载（如有获取 Releases 或网盘成品）
 
+> **前置条件**：以下成品基于官方 R18 补丁（`TheShell.pfs.040`）与 `.050` / `.060` / `.065` 构建，**不含 `.040` 本身**。如使用 R18 版本，请先安装官方 `.040` 补丁后再放入本补丁。
+
 1. 将 `TheShell.pfs.098` 与 `TheShell.pfs.099` 放入游戏根目录（与 `TheShell.exe` 同级）。
 2. 启动游戏即可生效（支持 Steam 直接启动）。
 3. **卸载**：删除 `TheShell.pfs.098` 与 `TheShell.pfs.099` 即可 100% 还原。
 
-### 简体中文版实测参考校验值（SHA-256）
+### 简体中文版实测参考校验值（SHA-256 · `v1.0.1`）
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `TheShell.pfs.098` | `1,666.4 MB` | `5CC6C659B8731404D06B0E9CD3A753F81A7C53A1097C3E0F4B24C33E6932B163` |
-| `TheShell.pfs.099` | `1,038.0 MB` | `A3E494EF4B97F9BD0552CE3A04CF63FE515A753ACC9E220F7D1033220AE1A9E3` |
+| `TheShell.pfs.098` | `1,668.9 MB` | `4479E793C9B0DCF4F38BAF0C71069BBF3F36AC4A81587F46661C45FCB52E1EF8` |
+| `TheShell.pfs.099` | `1,039.0 MB` | `043BF181DCEA021A2379F0CF820A6CA49693E9D18A40A0A835F650AD9A64B028` |
 
-> 注：以上校验值为包含 `.050` 社区补丁资源合并构建的个人实测成品；如发布至公开平台，请自行确保遵守当地法规与平台条款。
+> 注：以上校验值为包含 `.040` / `.050` 补丁资源合并构建的个人实测成品；如发布至公开平台，请自行确保遵守当地法规与平台条款。
+
+### 更新日志
+- **`v1.0.1`**：使用 Nano Banana 3（2K，`0px` 偏移）重绘大地图 `map_base.png`（保留顶栏/侧栏及透明通道，28 处地名与图例零错字）及 16 张高优先有字背景（`bg63a~c`、`bg77a`、`bg59a~c`、`bg15a~b`、`bg33a~c,e`、`bg03a~b`、`bg71a`，严格保留 `bg03`「高城医院」与 `bg71a`「高成医院」字形差异）；补充背景与大地图对比图及 `.040` 前置说明。`bg71b.png` 暂保持 `4x-UltraSharp` 2K，待后续补跑。
+- **`v1.0.0`**：首次发布原生 2K 工具链与全量超分/UI 重绘方案。
 
 ---
 
